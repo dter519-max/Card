@@ -45,7 +45,7 @@ surge 没装的话先 `npm install -g surge`。
 拿到新的导出 PDF 后，用对应的脚本更新，不要手工改 `App.jsx`：
 
 ```bash
-pip install pymupdf
+python3 -m pip install pymupdf   # 要用 python3 -m pip，裸 pip 会装错 Python
 python3 scripts/update_niche_data.py  "Niche Floor Plan (04092026).pdf"    # 骨灰位
 python3 scripts/update_burial_data.py "Burial Floor Plan (04092026).pdf"   # 土葬
 ```

@@ -44,11 +44,17 @@ npm run deploy     # build + surge dist alphaagentsystem.surge.sh
 里面了，重写一次就会重踩一次：
 
 ```bash
-pip install pymupdf
+python3 -m pip install pymupdf      # 不要用裸 `pip`，见下面
 python3 scripts/update_niche_data.py  "Niche Floor Plan (xxxxxxxx).pdf"    # 骨灰位
 python3 scripts/update_burial_data.py "Burial Floor Plan (xxxxxxxx).pdf"   # 土葬
 python3 scripts/update_niche_data.py plan.pdf --check                       # 只解析+验证
 ```
+
+> **一定要用 `python3 -m pip`，不要用裸 `pip`。** 云端环境里 `pip` 装到 Python 3.13，
+> 但 `python3` 是 3.11 —— 装完看起来成功（`pip show pymupdf` 有东西），
+> 跑脚本却报 `ModuleNotFoundError: No module named 'fitz'`。
+> 2026-12-01 每日排程就是卡在这里，看起来像「验证失败」，其实是根本没装上。
+> （`fitz` 这个旧名字在 pymupdf 2.x 还能用，只是会印 FutureWarning，不用理。）
 
 两支都会自己读出图纸日期、跑验证，验证不过就拒绝写入 App.jsx。
 
